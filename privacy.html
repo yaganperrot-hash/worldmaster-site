@@ -114,7 +114,7 @@
   <div class="content">
 
     <h1>Politique de confidentialité</h1>
-    <span class="updated">Dernière mise à jour : 17 mars 2026</span>
+    <span class="updated">Dernière mise à jour : 1er janvier 2027</span>
 
     <p>
       Bienvenue sur <strong>WorldMaster</strong>. Cette politique de confidentialité explique
@@ -127,14 +127,15 @@
     <p>WorldMaster collecte un minimum de données pour fonctionner :</p>
     <ul>
       <li><strong>Pseudo choisi par l'utilisateur</strong> — nom affiché dans les classements et le mode multijoueur. Aucune vérification d'identité n'est requise.</li>
-      <li><strong>Données de progression</strong> — XP, points, streak, vies, items de boutique. Stockées localement sur l'appareil.</li>
-      <li><strong>Données de match multijoueur</strong> — pseudo, score, réponses, statut de partie. Transmises à Firebase Realtime Database le temps de la partie, puis supprimées automatiquement.</li>
-      <li><strong>Identifiant anonyme Firebase</strong> — généré automatiquement pour le mode multijoueur. Aucune adresse e-mail ni numéro de téléphone n'est associé.</li>
-      <li><strong>Adresse e-mail (optionnel)</strong> — uniquement si vous choisissez de lier votre compte Google pour la sauvegarde. Jamais partagée avec des tiers.</li>
+      <li><strong>Données de progression</strong> — XP, niveau, pièces, streak, nombre de parties, records et skins sont stockés sur l'appareil et sauvegardés sur Firebase. Le détail des révisions et les vies restent sur l'appareil.</li>
+      <li><strong>Données de match multijoueur</strong> — pseudo, score, réponses, statut de partie. Transmises à Firebase Realtime Database et conservées après la partie.</li>
+      <li><strong>Identifiant Firebase</strong> — généré automatiquement. Sans compte lié, aucune adresse e-mail ni numéro de téléphone n'y est associé.</li>
+      <li><strong>Compte Google (optionnel)</strong> — adresse e-mail, nom et photo du compte, uniquement si vous choisissez de le lier pour la sauvegarde. Transmis par Google à Firebase Auth, jamais montrés aux autres joueurs.</li>
       <li><strong>Données de diagnostic</strong> — rapports de crash anonymes via Firebase Crashlytics, et données d'usage agrégées via Firebase Analytics.</li>
+      <li><strong>Statistiques de réponse</strong> — pour chaque jour et chaque mode de jeu : nombre de réponses, de bonnes réponses, et répartition des temps de réponse par tranches, avec le niveau et le classement ELO. Rattachées à l'identifiant Firebase du joueur, sans pseudo ni détail question par question.</li>
     </ul>
     <p>
-      Nous ne collectons <strong>pas</strong> : nom réel, numéro de téléphone, localisation GPS, contacts, photos, ni aucune donnée bancaire.
+      Nous ne collectons <strong>pas</strong> : numéro de téléphone, localisation GPS, contacts, photos de votre téléphone, ni aucune donnée bancaire.
     </p>
 
     <h2>2. Utilisation des données</h2>
@@ -144,6 +145,7 @@
       <li>Afficher les classements hebdomadaires et le Hall of Fame.</li>
       <li>Sauvegarder la progression de l'utilisateur entre les sessions.</li>
       <li>Détecter et corriger les bugs (Crashlytics).</li>
+      <li>Régler la difficulté du jeu (statistiques de réponse).</li>
       <li>Améliorer l'application grâce aux données d'usage agrégées et anonymes (Analytics).</li>
     </ul>
 
@@ -158,18 +160,19 @@
 
     <h2>4. Conservation des données</h2>
     <ul>
-      <li>Données de match : supprimées après la fin de la partie (quelques heures max).</li>
+      <li>Données de match : conservées après la partie. La suppression du compte ne les efface pas automatiquement ; vous pouvez demander leur suppression à l'adresse en section 9.</li>
+      <li>Compte Google lié, progression sauvegardée et statistiques de réponse : conservés jusqu'à la suppression du compte.</li>
       <li>Classements (pseudo + score) : conservés tant que le compte est actif.</li>
-      <li>Données locales (progression) : stockées sur l'appareil, supprimées avec l'app.</li>
+      <li>Données restées sur l'appareil : supprimées avec l'app.</li>
       <li>Rapports de crash : conservés 90 jours par Firebase Crashlytics.</li>
-      <li>Logs de réponses : conservés localement 90 jours, jamais envoyés sur nos serveurs.</li>
+      <li>Détail des réponses, question par question : conservé 90 jours sur l'appareil, hors données de match.</li>
     </ul>
 
     <h2>5. Sécurité</h2>
     <p>
       Les communications entre l'application et nos serveurs sont chiffrées via TLS/HTTPS.
       Firebase applique ses propres mesures de sécurité conformément aux standards de
-      l'industrie. Aucun mot de passe n'est stocké car l'authentification est anonyme.
+      l'industrie. Nous ne stockons aucun mot de passe : la connexion est anonyme ou passe par Google.
     </p>
 
     <h2>6. Enfants (moins de 13 ans)</h2>
